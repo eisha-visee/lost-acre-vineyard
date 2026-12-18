@@ -161,3 +161,47 @@
     @apply bg-background text-foreground;
   }
 }
+
+@theme inline {
+  --font-sans: var(--font-lato), 'Lato', sans-serif;
+  --font-serif: var(--font-instrument), 'Instrument Serif', serif;
+  --color-cabernet: #4e1e28;
+  --color-ink: #370c16;
+  --color-olive: #394c36;
+  --color-terracotta: #994626;
+  --color-terracotta-soft: #b85d3b;
+  --color-limestone: #f7f4ee;
+  --color-sage: #ebefe7;
+  --color-stone: #f3f0ea;
+  --color-mat: #fefcf9;
+  --color-line: #c9c6c1;
+  --color-line-soft: #e5e2dc;
+  --color-muted-ink: #524345;
+}
+
+:root {
+  --background: #f7f4ee;
+  --foreground: #370c16;
+  --primary: #4e1e28;
+  --primary-foreground: #fffbff;
+  --secondary: #394c36;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f0ea;
+  --muted-foreground: #524345;
+  --accent: #ebefe7;
+  --accent-foreground: #370c16;
+  --border: #e5e2dc;
+  --input: #c9c6c1;
+  --ring: #994626;
+  --radius: 0.25rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}

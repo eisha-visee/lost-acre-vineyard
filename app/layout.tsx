@@ -1,36 +1,29 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Instrument_Serif, Lato } from 'next/font/google'
 import './globals.css'
 
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
+})
+
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-lato',
+})
+
 export const metadata: Metadata = {
-  title: 'Lost Acres Vineyard',
-  description: 'Lost Acres Vineyard',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  title: 'Lost Acres Vineyard + Mercato | North Granby, Connecticut',
+  description:
+    'A little taste of the Mediterranean in the hills of North Granby, Connecticut. Wine tastings, a curated Mercato, and a seasonal pick-your-own flower farm.',
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  themeColor: '#F7F4EE',
 }
 
 export default function RootLayout({
@@ -39,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
+    <html lang="en" className={`${instrument.variable} ${lato.variable} bg-background`}>
+      <body className="font-sans antialiased selection:bg-cabernet selection:text-limestone">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
